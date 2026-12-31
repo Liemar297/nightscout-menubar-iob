@@ -1,4 +1,4 @@
-// Blood glucose + IOB in the macOS menu bar, read from Nightscout (iAPS).
+// Blood glucose + IOB in the macOS menu bar, read from Nightscout (iAPS, Trio, AndroidAPS, Loop).
 // Shows value, trend arrow and IOB next to the clock and refreshes every minute.
 // URL + token are stored in the keychain; enter them under "Settings …" (opens on first launch).
 // Optional unattended setup: put {"url": "...", "token": "..."} into
@@ -100,14 +100,20 @@ enum Nightscout {
                        zeit: Date(timeIntervalSince1970: ms / 1000))
     }
 
-    /// IOB/COB stehen bei iAPS im neuesten devicestatus unter openaps.
+    /// IOB/COB aus dem neuesten devicestatus: iAPS, Trio, AndroidAPS unter openaps, Loop unter loop.
     static func iobCob(_ z: Zugang) async -> (Double?, Double?) {
         guard let liste = try? await abfragen(z, pfad: "/api/v1/devicestatus.json", parameter: ["count": "1"]) as? [[String: Any]],
-              let openaps = liste.first?["openaps"] as? [String: Any] else { return (nil, nil) }
-        let iob = ((openaps["iob"] as? [String: Any])?["iob"] as? NSNumber)?.doubleValue
-        var cob = ((openaps["suggested"] as? [String: Any])?["COB"] as? NSNumber)?.doubleValue
-        if cob == nil { cob = ((openaps["enacted"] as? [String: Any])?["COB"] as? NSNumber)?.doubleValue }
-        return (iob, cob)
+              let status = liste.first else { return (nil, nil) }
+        func num(_ d: [String: Any]?, _ k: String) -> Double? { (d?[k] as? NSNumber)?.doubleValue }
+        if let openaps = status["openaps"] as? [String: Any] {
+            let iob = num(openaps["iob"] as? [String: Any], "iob")
+            let cob = num(openaps["suggested"] as? [String: Any], "COB") ?? num(openaps["enacted"] as? [String: Any], "COB")
+            return (iob, cob)
+        }
+        if let loop = status["loop"] as? [String: Any] {
+            return (num(loop["iob"] as? [String: Any], "iob"), num(loop["cob"] as? [String: Any], "cob"))
+        }
+        return (nil, nil)
     }
 }
 

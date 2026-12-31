@@ -1,6 +1,6 @@
 # Nightscout menu bar with IOB
 
-A tiny macOS menu bar app for **iAPS / Nightscout** users. It shows your current glucose, trend arrow and **IOB** next to the clock, e.g. `128 →  1.2 U`.
+A tiny macOS menu bar app for **everyone using Nightscout**. It shows your current glucose, trend arrow and **IOB** next to the clock, e.g. `128 →  1.2 U`.
 
 **[⬇ Download the app (zip)](https://github.com/Liemar297/nightscout-menubar-iob/releases/latest/download/Blutzucker-MenuBar-IOB.zip)** – no GitHub account needed.
 
@@ -14,7 +14,8 @@ A tiny macOS menu bar app for **iAPS / Nightscout** users. It shows your current
 
 ## What you need
 - macOS 13 (Ventura) or newer, Apple Silicon or Intel.
-- A Nightscout site that iAPS uploads to. The sensor doesn't matter (Dexcom, Libre, …) – the app only reads Nightscout. IOB/COB come from the iAPS device status (`openaps.iob.iob`, `openaps.suggested.COB`).
+- A Nightscout site with your glucose data. The sensor doesn't matter (Dexcom, Libre, …) – the app only reads Nightscout.
+- IOB/COB appear if your system uploads them to the device status: iAPS, Trio, AndroidAPS (`openaps.iob.iob`, `openaps.suggested.COB`) or Loop (`loop.iob.iob`, `loop.cob.cob`). Without a loop system you simply see glucose and trend.
 - Your Nightscout URL and, if your site is protected, a token with read access.
 
 ### Read-only token
@@ -35,6 +36,9 @@ Needs the Xcode command line tools (`xcode-select --install`).
 ./build.sh
 ```
 This compiles `Blutzucker.swift` for Apple Silicon and Intel, signs it ad hoc and creates `Blutzucker.app` and `Blutzucker.zip`.
+
+## Thanks
+A big thank you to the iAPS developers and the whole open-source diabetes community – this little app only exists because of your work.
 
 ## Please note
 A free hobby project, **not a medical device**. Don't make treatment decisions based on it – always check your phone / iAPS. No warranty, no support (see LICENSE).
