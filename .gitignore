@@ -1,0 +1,4 @@
+Blutzucker.app/
+*.zip
+.DS_Store
+build/
